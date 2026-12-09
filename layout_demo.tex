@@ -1,0 +1,260 @@
+\documentclass[12pt,a4paper,oneside]{book}
+
+\input{preamble}
+
+\begin{document}
+
+\frontmatter
+
+\begin{titlepage}
+\newgeometry{left=2cm,right=2cm,top=1.8cm,bottom=1.8cm}
+\thispagestyle{empty}
+\linespread{1.15}\selectfont
+
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt]
+    ([xshift=1.1cm,yshift=-1.1cm]current page.north west)
+    rectangle
+    ([xshift=-1.1cm,yshift=1.1cm]current page.south east);
+  \draw[line width=0.6pt]
+    ([xshift=1.28cm,yshift=-1.28cm]current page.north west)
+    rectangle
+    ([xshift=-1.28cm,yshift=1.28cm]current page.south east);
+\end{tikzpicture}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{figures/entete_mesrs.png}\\[0.35cm]
+
+\begin{tikzpicture}
+  \draw[MilaSlate,line width=1.4pt] (0,0) -- (\textwidth-2pt,0);
+  \node[fill=white,inner sep=4pt] at (0.5\textwidth-1pt,0) {\includegraphics[height=2.6cm]{figures/logo_mila.png}};
+\end{tikzpicture}
+
+\vspace{-0.45cm}
+\begin{flushleft}
+\textbf{N\textsuperscript{o} Réf :} \makebox[4.2cm]{\dotfill}
+\end{flushleft}
+
+\vspace{0.15cm}
+{\large \textbf{Université Abdelhafid Boussouf -- Mila}}\\[0.45cm]
+
+\noindent
+\textbf{Faculté des Mathématiques et Informatique} \hfill \textbf{Département de Mathématiques}\\[0.55cm]
+
+{\large \textbf{Mémoire préparé en vue de l'obtention du diplôme de Master}}\\
+{\large \textbf{En : Mathématiques}}\\[0.35cm]
+
+{\large \textbf{Spécialité : Mathématiques appliquées}}\\[0.65cm]
+
+\begin{tikzpicture}
+  \node[draw,rounded corners=10pt,line width=0.8pt,minimum width=0.92\textwidth,minimum height=3.1cm,text width=0.84\textwidth,align=center,inner sep=12pt] {
+    {\LARGE \textbf{Démonstration visuelle du gabarit LaTeX}}\\[0.25cm]
+    {\normalsize \color{EgyptBlue}\textbf{CONTENU DE DÉMONSTRATION -- EXEMPLE GÉNÉRIQUE NON ORIGINAL}}
+  };
+\end{tikzpicture}
+
+\vspace{0.75cm}
+\begin{flushleft}
+\textbf{Préparé par :}\\
+\hspace*{1.8cm} -- Nom Prénom (Démonstration)\\
+\hspace*{1.8cm} -- Nom Prénom (Démonstration)\\[0.45cm]
+\textbf{Soutenu le} \ldots/06/2026 \hspace{1.8cm} \textbf{devant le jury :}\\[0.4cm]
+
+\begin{tabular}{@{}p{4.0cm}p{1.4cm}p{6.8cm}l@{}}
+\textbf{Nom Prénom} & \textbf{MCA} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Président} \\[0.22cm]
+\textbf{Nom Prénom} & \textbf{MCA} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Rapporteur} \\[0.22cm]
+\textbf{Nom Prénom} & \textbf{MCB} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Examinateur}
+\end{tabular}
+\end{flushleft}
+
+\vfill
+{\large \textbf{Année universitaire : 2025/2026}}
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+\unnumberedchapter{Résumé (Démonstration)}
+
+\noindent\textbf{Avertissement :} Ce document est un \emph{contenu de démonstration générique} (\emph{DEMONSTRATION CONTENT}) destiné uniquement à illustrer la mise en page, la typographie, les environnements mathématiques, les figures, les tableaux, les références croisées et la bibliographie du gabarit \texttt{Mathmtsis}. Il ne constitue pas un travail de recherche original.
+
+\vspace{0.8cm}
+\noindent\textbf{Mots-clés :} démonstration LaTeX, mise en page académique, suites récurrentes classiques, typographie mathématique.
+
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+\unnumberedchapter{Notations (Démonstration)}
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbole & Signification \\
+\midrule
+$\N$, $\Nz$ & Entiers positifs et entiers naturels incluant $0$ \\
+$\R$, $\Rp$ & Nombres réels et réels strictement positifs \\
+$\abs{x}$, $\norm{u}$ & Valeur absolue et norme euclidienne \\
+$\varphi$ & Nombre d'or $\frac{1+\sqrt{5}}{2}$ \\
+\bottomrule
+\end{tabular}
+
+\clearpage
+
+\mainmatter
+\setlength{\parskip}{6pt}
+
+\unnumberedchapter{Introduction générale}
+
+\noindent\textbf{Note :} Ce document est un \emph{exemple générique de démonstration} (\emph{DEMONSTRATION CONTENT}). Les résultats élémentaires ci-dessous proviennent de manuels classiques sur les équations aux différences \cite{Elaydi2005,Agarwal2000,KulenovicLadas2002} et servent uniquement à valider l'esthétique et la compilation du gabarit.
+
+Dans le \cref{ch:demo-fibo}, nous illustrons la hiérarchie des titres, les environnements mathématiques numérotés automatiquement (\texttt{definition}, \texttt{lemma}, \texttt{proposition}, \texttt{theorem}, \texttt{corollary}, \texttt{example}, \texttt{remark}, \texttt{proof}), les équations, un tableau formaté avec \texttt{booktabs} et une figure vectorielle générée par \texttt{pgfplots}. L'\cref{app:demo-code} montre enfin l'intégration d'une annexe.
+
+\chapter{Suites récurrentes classiques (Démonstration)}\label{ch:demo-fibo}
+
+\section{Définitions et propriétés élémentaires}\label{sec:demo-def}
+
+Comme le rappellent \citet{Elaydi2005} ainsi que \citet{GroveLadas2005}, l'étude des suites récurrentes linéaires constitue la base de la théorie des équations aux différences.
+
+\begin{notation}\label{not:demo-fibo}
+On note $(F_n)_{n \in \Nz}$ la suite de Fibonacci et $\varphi = \frac{1+\sqrt{5}}{2}$, $\psi = \frac{1-\sqrt{5}}{2}$ les racines de l'équation caractéristique $r^2 - r - 1 = 0$.
+\end{notation}
+
+\begin{definition}\label{def:demo-fibo}
+La suite de Fibonacci est définie par les conditions initiales $F_0 = 0$, $F_1 = 1$ et la relation de récurrence linéaire d'ordre deux
+\begin{equation}\label{eq:demo-fibo}
+F_{n+2} = F_{n+1} + F_n, \qquad n \in \Nz.
+\end{equation}
+\end{definition}
+
+\begin{lemma}\label{lem:demo-racines}
+Les racines $\varphi$ et $\psi$ de la \cref{not:demo-fibo} satisfont
+\begin{equation}\label{eq:demo-vieta}
+\varphi + \psi = 1, \qquad \varphi \psi = -1, \qquad \varphi - \psi = \sqrt{5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Cela résulte immédiatement des relations coefficients-racines appliquées au polynôme $r^2 - r - 1$.
+\end{proof}
+
+\begin{proposition}\label{prop:demo-binet}
+Pour tout $n \in \Nz$, le terme général de la \cref{def:demo-fibo} admet la formule de Binet :
+\begin{equation}\label{eq:demo-binet}
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+L'égalité \eqref{eq:demo-binet} est vérifiée pour $n=0$ et $n=1$ grâce au \cref{lem:demo-racines}. Comme $\varphi^2 = \varphi + 1$ et $\psi^2 = \psi + 1$, une récurrence immédiate sur $n$ montre que le membre de droite satisfait l'\cref{eq:demo-fibo}.
+\end{proof}
+
+\begin{theorem}\label{thm:demo-cassini}
+Pour tout entier $n \ge 1$, la suite $(F_n)$ vérifie l'identité de Cassini :
+\begin{equation}\label{eq:demo-cassini}
+F_{n-1} F_{n+1} - F_n^2 = (-1)^n.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+À partir de la \cref{prop:demo-binet} et de l'\cref{eq:demo-vieta}, on calcule :
+\begin{align}
+F_{n-1} F_{n+1} - F_n^2
+  &= \frac{(\varphi^{n-1} - \psi^{n-1})(\varphi^{n+1} - \psi^{n+1}) - (\varphi^n - \psi^n)^2}{5} \nonumber \\
+  &= \frac{-(\varphi\psi)^{n-1}(\varphi^2 + \psi^2 - 2\varphi\psi)}{5} \nonumber \\
+  &= -(-1)^{n-1} \frac{(\varphi - \psi)^2}{5} = (-1)^n. \label{eq:demo-align}
+\end{align}
+L'égalité \eqref{eq:demo-cassini} est ainsi établie.
+\end{proof}
+
+\begin{corollary}\label{cor:demo-ratio}
+La suite des quotients $r_n = F_{n+1}/F_n$ (pour $n \ge 1$) vérifie $\lim_{n \to \infty} r_n = \varphi$ et
+\begin{equation}\label{eq:demo-ratio-err}
+\abs{r_n - r_{n-1}} = \frac{1}{F_n F_{n-1}}, \qquad n \ge 2.
+\end{equation}
+\end{corollary}
+
+\begin{example}\label{ex:demo-valeurs}
+Les premiers termes $(F_n)$ et les quotients associés $r_n$ sont rassemblés dans le \cref{tab:demo-fibo}.
+\end{example}
+
+\begin{remark}\label{rem:demo-auto}
+Ce paragraphe illustre les renvois automatiques multiples : \Cref{def:demo-fibo}, \cref{lem:demo-racines,prop:demo-binet,thm:demo-cassini}, \cref{cor:demo-ratio}, ainsi que les \cref{eq:demo-fibo,eq:demo-vieta,eq:demo-binet}. Pour des systèmes rationnels non linéaires avancés, le lecteur peut consulter \cite{KocicLadas1993,Pituk2002,GhezalZemmouri2023a,AlthagafiGhezal2024,AlharbiHalim2025}.
+\end{remark}
+
+\section{Illustration numérique : tableau et figure}\label{sec:demo-num}
+
+\subsection{Tableau synthétique}\label{subsec:demo-tab}
+
+\begin{table}[htbp]
+\centering
+\caption{Premiers termes de la suite de Fibonacci et convergence du quotient $r_n = F_{n+1}/F_n$ (contenu de démonstration).}\label{tab:demo-fibo}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $F_n$ & $F_{n+1}$ & $r_n = F_{n+1}/F_n$ & $F_{n-1}F_{n+1}-F_n^2$ \\
+\midrule
+1 & 1 & 1 & $1.0000$ & $-1$ \\
+2 & 1 & 2 & $2.0000$ & $+1$ \\
+3 & 2 & 3 & $1.5000$ & $-1$ \\
+4 & 3 & 5 & $1.6667$ & $+1$ \\
+5 & 5 & 8 & $1.6000$ & $-1$ \\
+6 & 8 & 13 & $1.6250$ & $+1$ \\
+7 & 13 & 21 & $1.6154$ & $-1$ \\
+8 & 21 & 34 & $1.6190$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Représentation graphique vectorielle}\label{subsec:demo-fig}
+
+La \cref{fig:demo-conv} illustre la convergence oscillatoire de $r_n$ vers le nombre d'or $\varphi \approx 1.618034$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm,
+  height=5.6cm,
+  xlabel={$n$},
+  ylabel={$r_n = F_{n+1}/F_n$},
+  grid=major,
+  grid style={dashed,gray!35},
+  xmin=1, xmax=10,
+  ymin=0.9, ymax=2.1,
+  legend pos=north east,
+  legend style={font=\small}
+]
+\addplot[EgyptBlue,thick,mark=*,mark size=1.8pt] coordinates {
+  (1,1.0000) (2,2.0000) (3,1.5000) (4,1.6667) (5,1.6000)
+  (6,1.6250) (7,1.6154) (8,1.6190) (9,1.6176) (10,1.6182)
+};
+\addlegendentry{$r_n = F_{n+1}/F_n$}
+\addplot[ForestGreen,thick,dashed,domain=1:10] {1.618034};
+\addlegendentry{$\varphi = \frac{1+\sqrt{5}}{2}$}
+\end{axis}
+\end{tikzpicture}
+\caption{Convergence oscillatoire de $r_n$ vers $\varphi$ (figure vectorielle de démonstration).}\label{fig:demo-conv}
+\end{figure}
+
+\unnumberedchapter{Conclusion générale}
+
+Ce document de démonstration (\emph{DEMONSTRATION CONTENT}) valide l'ensemble des composants typographiques et structurels du gabarit \texttt{Mathmtsis} : page de garde institutionnelle, sommaire et listes automatiques, titres de chapitres modernes, environnements mathématiques unifiés, références croisées intelligentes en français et bibliographie enrichie par DOI et URL.
+
+\appendix
+\chapter{Complément de démonstration}\label{app:demo-code}
+
+Cette annexe illustre la numérotation alphabétique automatique des annexes et l'appel via \cref{app:demo-code}. Les équations y sont également numérotées automatiquement :
+\begin{equation}\label{eq:demo-annexe}
+\lim_{n \to \infty} \norm{u_n - \bar{u}} = 0.
+\end{equation}
+
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{backmatter/references}
+
+\end{document}

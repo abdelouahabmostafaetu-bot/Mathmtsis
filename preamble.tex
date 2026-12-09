@@ -1,23 +1,35 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[french,shorthands=off]{babel}
-\usepackage[a4paper,left=3.5cm,right=3.5cm,top=3cm,bottom=3cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=3.5cm,right=3.5cm,top=3cm,bottom=3cm,headheight=17pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
 \usepackage[varg]{pxfonts}
+\usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage[labelfont=bf,font=small,labelsep=endash]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{pdfpages}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{thmtools}
+\usepackage{url}
 \usepackage[nottoc]{tocbibind}
 \usepackage{hyperref}
+\usepackage{doi}
+\usepackage{bookmark}
 \usepackage[french,nameinlink,noabbrev]{cleveref}
 
 \linespread{1.5}
 \setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks
 
 \definecolor{ForestGreen}{rgb}{0.15,0.416,0.18}
 \definecolor{EgyptBlue}{rgb}{0.063,0.2,0.65}
@@ -27,7 +39,12 @@
   colorlinks=true,
   linkcolor=EgyptBlue,
   citecolor=EgyptBlue,
-  urlcolor=ForestGreen
+  urlcolor=ForestGreen,
+  bookmarksnumbered=true,
+  pdftitle={Sur quelques systèmes d'équations aux différences non linéaires},
+  pdfauthor={Abdelouahab Mostafa, Khebbat Roumaissa},
+  pdfsubject={Mémoire de Master en Mathématiques appliquées},
+  pdfkeywords={systèmes d'équations aux différences non linéaires, stabilité asymptotique, solutions explicites}
 }
 
 \pagestyle{fancy}
@@ -35,14 +52,27 @@
 \fancyhead[L]{\textbf{\textit{\nouppercase{\leftmark}}}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{15pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
 
 \titleformat{\chapter}[hang]
-  {\normalfont\Huge\bfseries}
+  {\normalfont\Huge\bfseries\raggedright}
   {\fontsize{44}{44}\selectfont\color{EgyptBlue}\thechapter\hspace{14pt}\color{black!40}\rule[-8pt]{1.2pt}{42pt}\hspace{14pt}}
   {0pt}
   {}
 \titlespacing*{\chapter}{0pt}{15pt}{30pt}
+
+\newcommand{\unnumberedchapter}[1]{
+  \clearpage
+  \phantomsection
+  \chapter*{#1}
+  \addcontentsline{toc}{chapter}{#1}
+  \markboth{#1}{#1}
+}
 
 \numberwithin{equation}{section}
 \numberwithin{figure}{chapter}
@@ -89,5 +119,20 @@
 \crefname{appendix}{annexe}{annexes}
 \Crefname{appendix}{Annexe}{Annexes}
 
-\renewcommand{\proofname}{Preuve}
+\addto\captionsfrench{
+  \renewcommand{\proofname}{Preuve}
+  \renewcommand{\tablename}{Tableau}
+}
 \renewcommand{\qedsymbol}{\rule{0.5em}{0.5em}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Nz}{\mathbb{N}_0}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}_+^*}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiterX{\inner}[2]{\langle}{\rangle}{#1,#2}

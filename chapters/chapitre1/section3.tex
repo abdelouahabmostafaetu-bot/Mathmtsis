@@ -1,7 +1,14 @@
 \section{Outils algébriques et asymptotiques}\label{sec:outils-asymptotiques}
 
 \subsection{Linéarisation et critère de Schur--Cohn}
+Pour étudier la stabilité locale d’une récurrence d’ordre deux, on peut introduire l’état augmenté $U_n=(u_n,u_{n-1})$. La linéarisation au voisinage d’un équilibre conduit à une matrice carrée; la stabilité locale dépend alors du module de ses valeurs propres. Dans le cas d’un polynôme caractéristique réel de degré deux, $p(\lambda)=\lambda^2+a_1\lambda+a_0$, ses deux racines sont strictement dans le disque unité si et seulement si
+\[
+ |a_0|<1,\qquad 1+a_1+a_0>0,\qquad 1-a_1+a_0>0.
+\]
+Ce critère porte sur la linéarisation et établit une stabilité locale lorsqu’il s’applique; il ne remplace pas une preuve d’invariance ou de convergence globale.
 
 \subsection{Théorème de Poincaré--Perron et taux de convergence}
+Les résultats de type Poincaré--Perron relient le comportement asymptotique de certaines récurrences linéaires à coefficients convergents aux racines de leur équation caractéristique limite. Les hypothèses de séparation spectrale sont essentielles; en leur absence, les conclusions sur les rapports de termes ou sur les taux peuvent échouer. Pituk fournit une discussion et des extensions de ces théorèmes \cite{Pituk2002}. Dans ce mémoire, le taux de convergence du système cyclique est contrôlé directement par une inégalité retardée plutôt que par une invocation de Poincaré--Perron.
 
 \subsection{Suites récurrentes linéaires et méthode de changement de variable}
+Lorsqu’une transformation bijective convertit une récurrence rationnelle en une relation additive ou linéaire, il faut vérifier séparément son domaine et son inverse. Ici, les variables réciproques sont permises parce que les solutions restent strictement positives. La transformation fournit des accroissements monotones, mais ne produit pas une formule fermée générale; la divergence est démontrée par le lemme de croissance couplée du chapitre 2.

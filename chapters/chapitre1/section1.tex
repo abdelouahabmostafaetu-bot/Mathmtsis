@@ -1,4 +1,11 @@
-\section{Suites, récurrences et positivité}
+\section{État de l'art et motivation}\label{sec:etat-art}
+
+\subsection{Repères bibliographiques}
+Les équations aux différences disposent d’un cadre théorique classique couvrant les récurrences linéaires, les points fixes, la stabilité et les méthodes de comparaison; on pourra consulter Elaydi ainsi que Kelley et Peterson pour une introduction générale \cite{Elaydi2005,KelleyPeterson2001}. Pour les équations rationnelles d’ordre supérieur, les monographies de Kocić--Ladas et de Kulenović--Ladas rassemblent des outils qualitatifs et des familles de modèles \cite{KocicLadas1993,KulenovicLadas2002}. Les périodicités font l’objet d’un traitement dédié chez Grove et Ladas \cite{GroveLadas2005}.
+
+Des travaux plus proches du premier thème de ce mémoire traitent explicitement les coefficients variables. Ghezal et Zemmouri étudient une représentation en forme fermée pour un système du second ordre à deux composantes \cite{GhezalZemmouri2023a}. Leur système n’est pas identique à \cref{eq:sys1-general}; leur résultat motive l’intérêt des transformations, mais ne peut pas être transféré sans vérification. Les mêmes auteurs analysent par ailleurs un système d’ordre supérieur relié aux nombres d’équilibrage \cite{GhezalZemmouri2023b}. Ces articles illustrent deux directions distinctes : la résolution exacte et l’identification de structures de suites.
+
+La littérature sur les systèmes rationnels non linéaires comprend également des analyses d’équilibre et de comportement dynamique. Dans le présent mémoire, nous ne prétendons pas établir une priorité par rapport à ces travaux. Notre contribution circonscrite est l’analyse du cas équilibré du premier modèle par réciproques, ainsi qu’un critère suffisant de convergence dans une boîte pour le système cyclique tridimensionnel. Les conclusions sont formulées avec leurs hypothèses afin de ne pas confondre un cas particulier démontré avec une classification complète.
 
 \subsection{Équations du premier et du second ordre}
 Une équation aux différences d’ordre un s’écrit $u_{n+1}=f(u_n)$; son évolution est obtenue par itération de $f$. Une équation d’ordre deux, $u_{n+1}=g(u_n,u_{n-1})$, nécessite deux valeurs initiales. Elle peut être ramenée à l’ordre un en dimension double en posant $U_n=(u_n,u_{n-1})$. Pour un système de trois équations du second ordre, l’état naturel est donc de dimension six.

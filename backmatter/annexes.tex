@@ -1,10 +1,11 @@
-\chapter{Compléments de vérification}
+\chapter{Programmes et compléments de calcul}\label{app:programmes}
 
 \section{Schéma d’itération}
 Pour calculer une trajectoire du système cyclique, les six données initiales doivent être mémorisées. À chaque étape, les trois nouveaux termes sont calculés à partir de l’ancien état, puis l’état est décalé. Il faut impérativement calculer les trois nouvelles valeurs avant d’écraser une ancienne donnée.
 
 \begin{verbatim}
-entree: parametres positifs, x[-1], x[0], y[-1], y[0], z[-1], z[0]
+entree: parametres positifs
+	x[-1], x[0], y[-1], y[0], z[-1], z[0]
 pour n = 0,...,N-1:
 	xn1 = (alpha + beta*y[n-1]) / (A + B*z[n])
 	yn1 = (gamma + delta*z[n-1]) / (C + D*x[n])

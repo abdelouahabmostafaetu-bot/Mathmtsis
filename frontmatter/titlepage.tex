@@ -1,34 +1,65 @@
 \begin{titlepage}
+\newgeometry{left=2cm,right=2cm,top=1.8cm,bottom=1.8cm}
+\thispagestyle{empty}
+\linespread{1.15}\selectfont
+
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt]
+    ([xshift=1.1cm,yshift=-1.1cm]current page.north west)
+    rectangle
+    ([xshift=-1.1cm,yshift=1.1cm]current page.south east);
+  \draw[line width=0.6pt]
+    ([xshift=1.28cm,yshift=-1.28cm]current page.north west)
+    rectangle
+    ([xshift=-1.28cm,yshift=1.28cm]current page.south east);
+\end{tikzpicture}
+
 \begin{center}
-République Algérienne Démocratique et Populaire\\
-Ministère de l'Enseignement Supérieur et de la Recherche Scientifique\\[0.4cm]
-\textbf{Université ...}\\
-Faculté des Mathématiques\\
-Département de ...\\[2.5cm]
+\includegraphics[width=0.72\textwidth]{figures/entete_mesrs.png}\\[0.35cm]
 
-\textbf{\Large MÉMOIRE DE FIN D'ÉTUDES}\\
-Pour l'obtention du diplôme de Master en Mathématiques\\
-Spécialité : ...\\[1.5cm]
+\begin{tikzpicture}
+  \draw[MilaSlate,line width=1.4pt] (0,0) -- (\textwidth,0);
+  \node[fill=white,inner sep=4pt] at (0.5\textwidth,0) {\includegraphics[height=2.6cm]{figures/logo_mila.png}};
+\end{tikzpicture}
 
-\rule{\linewidth}{0.6pt}\\[0.4cm]
-{\LARGE \textbf{Titre du mémoire}}\\[0.3cm]
-\rule{\linewidth}{0.6pt}\\[2cm]
-
-\begin{minipage}[t]{0.48\textwidth}
+\vspace{-0.45cm}
 \begin{flushleft}
-\textbf{Présenté par :}\\
-Nom Prénom
+\textbf{N\textsuperscript{o} Réf :} \makebox[4.2cm]{\dotfill}
 \end{flushleft}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\begin{flushright}
-\textbf{Encadré par :}\\
-Prof. Nom Prénom
-\end{flushright}
-\end{minipage}
+
+\vspace{0.15cm}
+{\large \textbf{Université Abdelhafid Boussouf -- Mila}}\\[0.45cm]
+
+\noindent
+\textbf{Faculté des Mathématiques et Informatique} \hfill \textbf{Département de Mathématiques}\\[0.6cm]
+
+{\large \textbf{Mémoire préparé en vue de l'obtention du diplôme de Master}}\\
+{\large \textbf{En : Mathématiques}}\\[0.4cm]
+
+{\large \textbf{Spécialité : Mathématiques appliquées}}\\[0.75cm]
+
+\begin{tikzpicture}
+  \node[draw,rounded corners=10pt,line width=0.8pt,minimum width=0.92\textwidth,minimum height=3.1cm,align=center,inner sep=12pt] {
+    {\LARGE \textbf{Titre du mémoire}}
+  };
+\end{tikzpicture}
+
+\vspace{0.8cm}
+\begin{flushleft}
+\textbf{Préparé par :}\\
+\hspace*{1.8cm} -- Nom Prénom\\
+\hspace*{1.8cm} -- Nom Prénom\\[0.45cm]
+\textbf{Soutenu le} \ldots/06/2026 \hspace{1.8cm} \textbf{devant le jury :}\\[0.4cm]
+
+\begin{tabular}{@{}p{4.0cm}p{1.4cm}p{6.8cm}l@{}}
+\textbf{Nom Prénom} & \textbf{MCA} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Président} \\[0.22cm]
+\textbf{Nom Prénom} & \textbf{MCA} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Rapporteur} \\[0.22cm]
+\textbf{Nom Prénom} & \textbf{MCB} & \textbf{U. Abdelhafid Boussouf, Mila} & \textbf{Examinateur}
+\end{tabular}
+\end{flushleft}
 
 \vfill
-Année universitaire : 2025--2026
+{\large \textbf{Année universitaire : 2025/2026}}
 \end{center}
+\restoregeometry
 \end{titlepage}

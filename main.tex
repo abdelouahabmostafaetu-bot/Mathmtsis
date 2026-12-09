@@ -1,23 +1,23 @@
-\documentclass[12pt,a4paper]{report}
+\documentclass[12pt,a4paper,oneside]{book}
 
 \input{preamble}
 
 \begin{document}
 
-\pagenumbering{roman}
-
+\frontmatter
 \input{frontmatter/titlepage}
 \input{frontmatter/dedicace}
 \input{frontmatter/remerciements}
-\input{frontmatter/abstract}
+\input{frontmatter/abstract_fr}
+\input{frontmatter/abstract_en}
+\input{frontmatter/abstract_ar}
 \input{frontmatter/contents}
 \input{frontmatter/listfigures}
 \input{frontmatter/listtables}
 \input{frontmatter/notations}
 
-\clearpage
-\pagenumbering{arabic}
-
+\mainmatter
+\parskip=8pt
 \input{chapters/introduction}
 \input{chapters/chapitre1/chapitre1}
 \input{chapters/chapitre2/chapitre2}
@@ -27,6 +27,7 @@
 \appendix
 \input{backmatter/annexes}
 
+\backmatter
 \bibliographystyle{plain}
 \bibliography{backmatter/references}
 

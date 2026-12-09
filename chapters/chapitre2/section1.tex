@@ -1,7 +1,55 @@
-\section{Transformation linéaire et ensemble interdit}\label{sec:sys1-transfo}
+\section{Modèle et transformation réciproque}
 
-\subsection{Présentation du premier système}
+\subsection{Énoncé et hypothèses}
+Nous partons du système
+\begin{equation}\label{eq:sys1-general}
+ x_{n+1}=\frac{c_nx_{n-1}}{a_n+b_ny_nx_{n-1}},\qquad
+ y_{n+1}=\frac{d_ny_{n-1}}{\alpha_n+\beta_nx_ny_{n-1}},\qquad n\ge0.
+\end{equation}
+Les données initiales $x_{-1},x_0,y_{-1},y_0$ et les six suites de coefficients sont supposées strictement positives. Cette hypothèse suffit à garantir que les dénominateurs ne s’annulent jamais. Sans restrictions supplémentaires sur les coefficients, le comportement asymptotique peut dépendre de leur variation; nous ne lui attribuons donc pas de conclusion universelle.
 
-\subsection{Réduction linéaire par changement de variable}
+Le résultat principal concerne le régime autonome équilibré
+\begin{equation}\label{eq:sys1-balanced}
+ x_{n+1}=\frac{a x_{n-1}}{a+b y_nx_{n-1}},\qquad
+ y_{n+1}=\frac{\alpha y_{n-1}}{\alpha+\beta x_ny_{n-1}},
+ \qquad a,\alpha,b,\beta>0.
+\end{equation}
 
-\subsection{Détermination de l'ensemble interdit}
+\subsection{Positivité et réciproques}
+La positivité découle directement de la forme des équations. Posons $X_n=1/x_n$ et $Y_n=1/y_n$. Un calcul exact donne
+\begin{equation}\label{eq:sys1-recip}
+ X_{n+1}=X_{n-1}+pY_n^{-1},\qquad
+ Y_{n+1}=Y_{n-1}+qX_n^{-1},\qquad p=\frac ba>0,\quad q=\frac\beta\alpha>0.
+\end{equation}
+Les réciproques sont donc strictement croissantes sur chaque classe de parité. La transformation conserve toute l’information puisque $x_n=1/X_n$ et $y_n=1/Y_n$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, node distance=2.7cm]
+	\node[draw,rounded corners,align=center,minimum width=3.1cm,minimum height=1.1cm] (x) {$x_{n-1},y_n$\\système rationnel};
+	\node[draw,rounded corners,align=center,minimum width=3.1cm,minimum height=1.1cm,right of=x] (r) {$X_{n-1},Y_n$\\réciproques};
+	\node[draw,rounded corners,align=center,minimum width=3.1cm,minimum height=1.1cm,right of=r] (m) {accroissements\\positifs};
+	\draw[->,thick] (x) -- node[above,align=center]{prendre $1/x_n,1/y_n$} (r);
+	\draw[->,thick] (r) -- node[above,align=center]{séparer les parités} (m);
+\end{tikzpicture}
+\caption{Structure de l’analyse du système équilibré.}
+\label{fig:reciprocal-route}
+\end{figure}
+
+\subsection{Équilibres et premières observations}
+Un équilibre positif $(\bar x,\bar y)$ doit satisfaire
+\[
+ \bar x=\frac{a\bar x}{a+b\bar y\bar x},\qquad
+ \bar y=\frac{\alpha\bar y}{\alpha+\beta\bar x\bar y}.
+\]
+Comme $\bar x,\bar y>0$, la première égalité impose $b\bar x\bar y=0$, ce qui est impossible. Il n’existe donc aucun équilibre strictement positif. L’origine est un état limite possible, même si le système n’est pas défini par substitution au point $(0,0)$ pour ses données retardées. La preuve suivante montre que toute solution positive tend vers cet état limite.
+
+\subsection{Sous-suites de parité}
+À partir de \cref{eq:sys1-recip}, on obtient
+\begin{align*}
+ X_{2k+2}&=X_{2k}+\frac p{Y_{2k+1}}, &
+ Y_{2k+3}&=Y_{2k+1}+\frac q{X_{2k+2}},\\
+ X_{2k+3}&=X_{2k+1}+\frac p{Y_{2k+2}}, &
+ Y_{2k+2}&=Y_{2k}+\frac q{X_{2k+1}}.
+\end{align*}
+Chaque terme est strictement supérieur au précédent de même parité. Pour établir que les limites sont infinies plutôt que simplement finies, il faut exclure une croissance bornée; cela est fait dans la section suivante.

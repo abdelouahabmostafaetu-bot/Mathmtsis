@@ -1,1 +1,35 @@
-\unnumberedchapter{Introduction générale}
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+\section*{Contexte}
+Les équations aux différences décrivent l’évolution d’une quantité observée à des instants discrets. Elles apparaissent dans les modèles de populations à générations séparées, les systèmes économiques à périodes, les algorithmes itératifs et les schémas numériques. Même lorsque la règle d’évolution est simple, le couplage non linéaire et la présence de retards rendent l’analyse délicate : une trajectoire dépend simultanément de plusieurs valeurs antérieures, et une petite variation des données peut modifier durablement son comportement. Les ouvrages de Elaydi, Kelley--Peterson et Kocić--Ladas constituent des références générales pour les notions et méthodes mobilisées ici \cite{elaydi2005,kelley2001,kocic1993}.
+
+Nous considérons deux modèles rationnels. Le premier met en jeu deux suites et des coefficients qui peuvent dépendre du rang. Le second met en jeu trois suites et une interaction cyclique entre composantes. Nous nous intéressons à la positivité, aux transformations utiles, aux équilibres, à la périodicité et à la convergence.
+
+\section*{Problématique et objectifs}
+Pour un système rationnel, les premières questions sont élémentaires à énoncer mais non triviales à résoudre : les dénominateurs restent-ils non nuls? Les solutions demeurent-elles positives? Existe-t-il un équilibre positif? Les trajectoires convergent-elles, oscillent-elles ou deviennent-elles non bornées? Peut-on répondre à ces questions sans prétendre résoudre explicitement un système de grande dimension?
+
+L’objectif est de fournir des résultats démontrés pour deux régimes clairement délimités. Pour le premier système, nous étudions un cas équilibré à coefficients constants. Pour le second, nous formulons des hypothèses vérifiables assurant une région invariante et une contraction avec retard. Les restrictions ne sont pas accessoires : elles permettent de distinguer les conclusions prouvées de ce qui reste à établir pour les coefficients et paramètres généraux.
+
+\section*{Systèmes étudiés}
+Le premier système est
+\begin{equation}\label{eq:intro-system-one}
+ x_{n+1}=\frac{c_nx_{n-1}}{a_n+b_ny_nx_{n-1}},\qquad
+ y_{n+1}=\frac{d_ny_{n-1}}{\alpha_n+\beta_nx_ny_{n-1}},\qquad n\in\mathbb N_0.
+\end{equation}
+Les données initiales sont $x_{-1},x_0,y_{-1},y_0>0$. Dans le chapitre consacré à ce modèle, nous imposons $a_n=c_n=a>0$, $\alpha_n=d_n=\alpha>0$, $b_n=b>0$ et $\beta_n=\beta>0$. Il s’agit d’un sous-cas du modèle variable, pas d’une conclusion sur tout choix de coefficients.
+
+Le second système est
+\begin{equation}\label{eq:intro-system-two}
+ x_{n+1}=\frac{\alpha+\beta y_{n-1}}{A+Bz_n},\quad
+ y_{n+1}=\frac{\gamma+\delta z_{n-1}}{C+Dx_n},\quad
+ z_{n+1}=\frac{\mu+\nu x_{n-1}}{E+Fy_n},\quad n\in\mathbb N_0,
+\end{equation}
+où les paramètres sont positifs et les six valeurs initiales sont positives. Les paramètres majuscules au dénominateur sont distingués des coordonnées $A,B,C$ introduites ultérieurement.
+
+\section*{Démarche et contributions}
+La démarche consiste à (i) préciser le domaine positif et le rôle de l’ordre deux, (ii) transformer le premier système en réciproques et étudier séparément les classes de parité, (iii) construire une boîte positivement invariante pour le système cyclique, puis (iv) comparer deux trajectoires au moyen d’inégalités de Lipschitz. Les contributions de ce mémoire sont les propositions démontrées dans ces régimes, notamment le critère de convergence du chapitre 3 et son exemple exactement calculable. Elles ne sont pas présentées comme des résultats de priorité mondiale; une telle revendication exigerait une recherche bibliographique exhaustive et une comparaison article par article.
+
+\section*{Organisation du mémoire}
+Le chapitre 1 rappelle les outils nécessaires. Le chapitre 2 analyse le système rationnel à deux composantes. Le chapitre 3 traite le système cyclique tridimensionnel et établit un critère suffisant de convergence globale dans une boîte. La conclusion résume les résultats et précise plusieurs problèmes ouverts. Une annexe rassemble un schéma d’itération et des conseils de vérification numérique.

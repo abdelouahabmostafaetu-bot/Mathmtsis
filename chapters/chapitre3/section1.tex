@@ -1,7 +1,62 @@
-\section{Équilibre, bornitude et stabilité locale}\label{sec:sys2-local}
+\section{Région invariante et estimation des écarts}
 
-\subsection{Existence du point d'équilibre positif}
+\subsection{Système et état augmenté}
+Nous étudions
+\begin{equation}\label{eq:sys2}
+ x_{n+1}=\frac{\alpha+\beta y_{n-1}}{A+Bz_n},\quad
+ y_{n+1}=\frac{\gamma+\delta z_{n-1}}{C+Dx_n},\quad
+ z_{n+1}=\frac{\mu+\nu x_{n-1}}{E+Fy_n},\quad n\ge0,
+\end{equation}
+où tous les paramètres sont strictement positifs. Avec des données initiales positives, les dénominateurs sont positifs et l’induction garantit la positivité de la trajectoire.
 
-\subsection{Bornitude uniforme et persistance des solutions}
+Pour fixer les indices, l’état au rang $n$ est $(x_n,y_n,z_n,x_{n-1},y_{n-1},z_{n-1})$. Les nouvelles valeurs sont calculées à partir des trois coordonnées courantes et des trois retardées.
 
-\subsection{Matrice jacobienne et stabilité asymptotique locale}
+\subsection{Critère de boîte invariante}
+Choisissons des bornes positives $m_x,M_x,m_y,M_y,m_z,M_z$. Une condition suffisante d’invariance du rectangle
+\[
+ \mathcal B=[m_x,M_x]\times[m_y,M_y]\times[m_z,M_z]
+\]
+est
+\begin{align}
+ \frac{\alpha+\beta m_y}{A+BM_z}&\ge m_x,&
+ \frac{\alpha+\beta M_y}{A}&\le M_x,\label{eq:box-x}\\
+ \frac{\gamma+\delta m_z}{C+DM_x}&\ge m_y,&
+ \frac{\gamma+\delta M_z}{C}&\le M_y,\label{eq:box-y}\\
+ \frac{\mu+\nu m_x}{E+FM_y}&\ge m_z,&
+ \frac{\mu+\nu M_x}{E}&\le M_z.\label{eq:box-z}
+\end{align}
+En effet, chaque quotient est minoré en prenant le plus petit numérateur et le plus grand dénominateur, et majoré en utilisant le plus grand numérateur et le plus petit dénominateur. Le rectangle des six coordonnées de l’état (deux copies de $\mathcal B$) est alors invariant.
+
+\subsection{Estimations de Lipschitz}
+Sur $\mathcal B$, les dérivées partielles de la première fonction vérifient
+\[
+ \left|\frac{\partial x_{n+1}}{\partial y_{n-1}}\right|\le\frac\beta A,
+ \qquad
+ \left|\frac{\partial x_{n+1}}{\partial z_n}\right|
+ \le\frac{B(\alpha+\beta M_y)}{A^2}.
+\]
+Les deux autres fonctions donnent de la même façon les constantes
+\[
+ \ell_0=\max\!\left\{\frac{B(\alpha+\beta M_y)}{A^2},
+ \frac{D(\gamma+\delta M_z)}{C^2},
+ \frac{F(\mu+\nu M_x)}{E^2}\right\},\quad
+ \ell_1=\max\!\left\{\frac\beta A,\frac\delta C,\frac\nu E\right\}.
+\]
+Le théorème des accroissements finis, appliqué successivement à chaque variable, établit la majoration de l’écart courant par $\ell_0$ fois l’écart des variables actuelles plus $\ell_1$ fois celui des variables retardées.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, node distance=2.7cm]
+	\node[draw,rounded corners,align=center,minimum width=2.6cm,minimum height=1cm] (x) {$x$};
+	\node[draw,rounded corners,align=center,minimum width=2.6cm,minimum height=1cm,right of=x] (y) {$y$};
+	\node[draw,rounded corners,align=center,minimum width=2.6cm,minimum height=1cm,right of=y] (z) {$z$};
+	\draw[->,thick] (x) to[bend left=22] node[above] {$x_{n-1}\to z_{n+1}$} (z);
+	\draw[->,thick] (z) to[bend left=22] node[above] {$z_{n-1}\to y_{n+1}$} (y);
+	\draw[->,thick] (y) to[bend left=22] node[above] {$y_{n-1}\to x_{n+1}$} (x);
+	\draw[->,dashed] (z) to[bend left=22] node[below] {$z_n\to x_{n+1}$} (x);
+	\draw[->,dashed] (x) to[bend left=22] node[below] {$x_n\to y_{n+1}$} (y);
+	\draw[->,dashed] (y) to[bend left=22] node[below] {$y_n\to z_{n+1}$} (z);
+\end{tikzpicture}
+\caption{Couplage cyclique : flèches pleines pour les numérateurs retardés, flèches tiretées pour les dénominateurs courants.}
+\label{fig:cyclic-coupling}
+\end{figure}

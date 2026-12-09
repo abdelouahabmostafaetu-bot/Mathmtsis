@@ -1,5 +1,27 @@
-\section{État de l'art et motivation}\label{sec:etat-art}
+\section{Suites, récurrences et positivité}
 
-\subsection{Contexte historique et travaux antérieurs}
+\subsection{Équations du premier et du second ordre}
+Une équation aux différences d’ordre un s’écrit $u_{n+1}=f(u_n)$; son évolution est obtenue par itération de $f$. Une équation d’ordre deux, $u_{n+1}=g(u_n,u_{n-1})$, nécessite deux valeurs initiales. Elle peut être ramenée à l’ordre un en dimension double en posant $U_n=(u_n,u_{n-1})$. Pour un système de trois équations du second ordre, l’état naturel est donc de dimension six.
 
-\subsection{Problématique et objectifs du mémoire}
+Cette reformulation est utile pour la théorie des points fixes et les estimations de stabilité, mais ne supprime pas automatiquement les difficultés : les coordonnées retardées sont simplement incorporées dans l’état.
+
+\subsection{Domaine positif et existence terme à terme}
+Pour une expression rationnelle, une solution n’est définie que si chaque dénominateur rencontré est non nul. Lorsque les paramètres et les données initiales sont strictement positifs et que les dénominateurs sont des sommes de termes positifs, une induction montre que tous les termes suivants sont strictement positifs. Cette observation garantit l’existence terme à terme et permet d’utiliser les réciproques.
+
+\begin{proposition}[Invariance élémentaire du domaine positif]
+Soit $u_{n+1}=P_n/Q_n$, où $P_n$ et $Q_n$ sont strictement positifs dès que les composantes de l’état courant et retardé sont positives. Si toutes les données initiales sont positives, alors toute la trajectoire est positive et chaque étape est définie.
+\end{proposition}
+\begin{proof}
+Les données initiales sont positives par hypothèse. Si toutes les composantes déjà calculées sont positives, alors $P_n>0$ et $Q_n>0$, donc $u_{n+1}>0$ et le quotient est défini. L’induction conclut.
+\end{proof}
+
+\subsection{Équilibre et stabilité}
+Un équilibre d’un système autonome est un état constant qui satisfait les équations algébriques obtenues en remplaçant chaque terme retardé par la même constante. Sa seule existence n’implique pas que les trajectoires s’en approchent. La stabilité locale concerne les perturbations suffisamment petites; la stabilité globale concerne toutes les données d’une région spécifiée.
+
+Pour un système d’ordre un $U_{n+1}=F(U_n)$ différentiable, la matrice jacobienne $DF(U^*)$ fournit un critère local classique : si toutes ses valeurs propres ont un module strictement inférieur à un, l’équilibre est localement asymptotiquement stable. Ce critère local ne démontre ni l’invariance d’une région ni la convergence globale. Pour cette dernière, on cherchera plutôt un domaine invariant et une estimation uniforme des distances.
+
+\subsection{Périodicité}
+Une suite est $p$-périodique si $u_{n+p}=u_n$ pour tout rang où elle est définie; une solution constante est le cas $p=1$. Pour exclure une solution périodique, il suffit parfois d’identifier une quantité qui augmente strictement à chaque retour dans une classe de parité. Une telle monotonie est plus forte qu’une simple analyse numérique et ne dépend pas de la précision d’un calcul.
+
+\subsection{Conventions d’indices}
+Nous écrivons $\mathbb N_0=\{0,1,2,\ldots\}$. Pour un système du second ordre, les données $u_{-1}$ et $u_0$ sont prescrites. La séparation des indices pairs et impairs est fréquente lorsque la formule relie $u_{n+1}$ à $u_{n-1}$. On prendra garde aux indices : les équations utilisant $x_n$ et $y_{n-1}$ peuvent coupler des sous-suites de parités différentes.

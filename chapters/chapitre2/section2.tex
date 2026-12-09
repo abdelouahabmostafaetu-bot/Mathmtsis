@@ -1,7 +1,70 @@
-\section{Formules explicites et comportement asymptotique}\label{sec:sys1-solutions}
+\section{Divergence des réciproques et comportement limite}
 
-\subsection{Solutions en forme fermée}
+\subsection{Un lemme de croissance couplée}
+\begin{lemma}\label{lem:coupled-growth}
+Soient $U_k,V_k>0$ et $p,q>0$. Si
+\[
+ U_{k+1}=U_k+\frac p{V_k},\qquad V_{k+1}=V_k+\frac q{U_{k+1}},
+\]
+alors $U_k\to+\infty$ et $V_k\to+\infty$. La même conclusion vaut si les deux mises à jour sont interverties, c’est-à-dire si $V_{k+1}=V_k+q/U_k$ et $U_{k+1}=U_k+p/V_{k+1}$.
+\end{lemma}
+\begin{proof}
+Les deux suites sont croissantes. Supposons d’abord que $U_k$ soit bornée par $M$. Alors $V_{k+1}-V_k=q/U_{k+1}\ge q/M$, donc $V_k$ croît au moins linéairement. En particulier, $V_k\le V_0+kq/U_0$ n’est pas la bonne borne pour exploiter la série; une borne supérieure linéaire est obtenue car $V_{k+1}-V_k\le q/U_0$, d’où $V_k\le V_0+kq/U_0$. Il s’ensuit
+\[
+ U_{k+1}-U_k=\frac p{V_k}\ge\frac p{V_0+kq/U_0},
+\]
+et la série harmonique correspondante diverge, contradiction avec la bornitude de $U_k$. Ainsi $U_k\to\infty$. Si $V_k$ était bornée, les accroissements $U_{k+1}-U_k=p/V_k$ seraient minorés par une constante positive, donc $U_k$ serait au moins linéaire; alors
+\[
+ V_{k+1}-V_k=\frac q{U_{k+1}}\ge\frac q{U_1+k p/V_1},
+\]
+où l’on utilise $U_{k+1}\le U_1+kp/V_1$ puisque $V_j\ge V_1$. La série harmonique diverge encore, contradiction. Pour la mise à jour intervertie, le même argument s’applique en échangeant l’ordre des deux inégalités. Ainsi les deux suites divergent dans les deux cas.
+\end{proof}
 
-\subsection{Cas des coefficients constants : périodicité et convergence}
+\subsection{Théorème de convergence vers zéro}
+\begin{theorem}\label{thm:sys1-zero}
+Pour toute donnée initiale strictement positive, toute solution du système \cref{eq:sys1-balanced} vérifie
+\[
+ \lim_{n\to\infty}x_n=0,\qquad \lim_{n\to\infty}y_n=0.
+\]
+En conséquence, le système ne possède aucune solution positive périodique.
+\end{theorem}
+\begin{proof}
+Les couples $(X_{2k},Y_{2k+1})$ satisfont
+\[
+ X_{2k+2}=X_{2k}+\frac p{Y_{2k+1}},\qquad
+ Y_{2k+3}=Y_{2k+1}+\frac q{X_{2k+2}},
+\]
+et relèvent du premier cas du lemme. Donc $X_{2k}\to\infty$ et $Y_{2k+1}\to\infty$. Les couples $(X_{2k+1},Y_{2k})$ satisfont
+\[
+ Y_{2k+2}=Y_{2k}+\frac q{X_{2k+1}},\qquad
+ X_{2k+3}=X_{2k+1}+\frac p{Y_{2k+2}},
+\]
+qui relèvent du second cas du lemme. Ainsi $X_{2k+1}\to\infty$ et $Y_{2k}\to\infty$. Les deux parités de $X_n$ et de $Y_n$ divergent, donc leurs réciproques tendent vers zéro.
 
-\subsection{Illustrations et simulations numériques}
+Si une solution était périodique et strictement positive, ses réciproques seraient périodiques et bornées. Or les quatre sous-suites de parité viennent d’être montrées divergentes. Contradiction.
+\end{proof}
+
+\subsection{Exemple numérique contrôlable}
+Prenons $a=\alpha=b=\beta=1$ et $x_{-1}=x_0=y_{-1}=y_0=1$. Le système devient
+\[
+ x_{n+1}=\frac{x_{n-1}}{1+y_nx_{n-1}},\qquad
+ y_{n+1}=\frac{y_{n-1}}{1+x_ny_{n-1}}.
+\]
+Les réciproques satisfont $X_{n+1}=X_{n-1}+1/Y_n$ et $Y_{n+1}=Y_{n-1}+1/X_n$. La trajectoire reste positive, et le théorème garantit sa convergence vers zéro. Un tableau calculé peut illustrer cette évolution, mais ses valeurs décimales ne sont pas nécessaires à la preuve.
+
+\begin{table}[ht]
+\centering
+\caption{Premiers termes pour $a=\alpha=b=\beta=1$ et quatre données initiales égales à $1$.}
+\label{tab:sys1-example}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$n$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$x_n$ & $1$ & $1$ & $1/2$ & $2/3$ & $3/8$ & $8/15$ \\
+$y_n$ & $1$ & $1$ & $1/2$ & $2/3$ & $3/8$ & $8/15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Portée et limites}
+Le résultat repose précisément sur $a=c$ et $\alpha=d$ constants, ainsi que sur $b,\beta>0$ constants. Si $a/c$ ou $\alpha/d$ diffère de $1$, les réciproques contiennent un terme multiplicatif et ne sont plus simplement croissantes. Si les coefficients varient avec $n$, des conditions sur les produits ou les séries de coefficients seront nécessaires. Il serait incorrect d’étendre \cref{thm:sys1-zero} sans une nouvelle démonstration.

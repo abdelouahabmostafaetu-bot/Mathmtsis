@@ -1,7 +1,48 @@
-\section{Stabilité globale et taux de convergence}\label{sec:sys2-global}
+\section{Convergence globale sous une hypothèse de contraction}
 
-\subsection{Attractivité globale et stabilité asymptotique globale}
+\subsection{Théorème principal}
+\begin{theorem}\label{thm:sys2-contraction}
+Supposons que les inégalités \cref{eq:box-x,eq:box-y,eq:box-z} soient satisfaites pour un rectangle $\mathcal B$ non vide. Si les constantes $\ell_0,\ell_1$ définies plus haut vérifient
+\begin{equation}\label{eq:contraction-condition}
+ \ell_0+\ell_1<1,
+\end{equation}
+alors le système \cref{eq:sys2} possède un unique équilibre dans $\mathcal B$. Toute solution dont les six données initiales appartiennent à $\mathcal B$ converge vers cet équilibre.
+\end{theorem}
+\begin{proof}
+Considérons l’application $H:\mathcal B\to\mathcal B$ obtenue en évaluant les trois fonctions du système au point constant $(x,y,z)$, c’est-à-dire en posant les valeurs courantes et retardées égales. Les conditions de boîte impliquent $H(\mathcal B)\subseteq\mathcal B$. Comme $\mathcal B$ est compact et convexe, le théorème du point fixe de Brouwer assure l’existence d’un point fixe. Si $P,Q$ sont deux points fixes, l’estimation de Lipschitz donne $\|P-Q\|_\infty\le(\ell_0+\ell_1)\|P-Q\|_\infty$, donc $P=Q$ par \cref{eq:contraction-condition}.
 
-\subsection{Estimation du taux de convergence}
+Notons $U^*$ l’équilibre unique et $e_n=\max(|x_n-x^*_{}|,|y_n-y^*_{}|,|z_n-z^*_{}|)$. En comparant chaque quotient à sa valeur au point fixe et en utilisant les bornes précédentes, on obtient
+\[
+ e_{n+1}\le\ell_0e_n+\ell_1e_{n-1}.
+\]
+Le lemme de décroissance retardée du chapitre 1 entraîne $e_n\to0$. La boîte étant invariante, toutes les estimations restent valables à chaque rang. Cela prouve la convergence de la trajectoire vers $U^*$.
+\end{proof}
 
-\subsection{Simulations numériques et portraits de phase}
+\subsection{Un cas symétrique exactement résolu}
+Prenons
+\[
+ \alpha=\gamma=\mu=1,\quad \beta=\delta=\nu=\frac15,
+ \quad A=C=E=1,\quad B=D=F=\frac1{10}.
+\]
+Le système est invariant par permutation cyclique. L’équilibre symétrique $x=y=z=s$ satisfait
+\[
+ s=\frac{1+s/5}{1+s/10},\qquad
+ \frac{s^2}{10}+\frac{9s}{10}-1=0.
+\]
+Les racines sont $1$ et $-10$, donc l’unique racine positive est $s=1$. L’équilibre $(1,1,1)$ vérifie les trois équations.
+
+Choisissons $m_x=m_y=m_z=1/2$ et $M_x=M_y=M_z=3/2$. La borne inférieure d’une image est $1.1/1.15>0.5$ et la borne supérieure est $1.3<1.5$; les inégalités de boîte sont donc satisfaites. De plus,
+\[
+ \ell_0=\frac{13}{100},\qquad \ell_1=\frac15,\qquad
+ \ell_0+\ell_1=\frac{33}{100}<1.
+\]
+Le théorème garantit que toute solution dont les valeurs initiales appartiennent à $[1/2,3/2]$ converge vers $(1,1,1)$. Il s’agit d’une convergence globale dans cette boîte, et non d’une affirmation pour toutes les données positives sans restriction.
+
+\subsection{Vérification par calcul}
+Pour l’exemple symétrique, si les six données initiales sont égales à $1$, la trajectoire est exactement constante. Pour une perturbation, par exemple $x_{-1}=0.8$, $x_0=1.2$, $y_{-1}=1.1$, $y_0=0.9$, $z_{-1}=1.3$ et $z_0=0.7$, toutes les valeurs initiales appartiennent à la boîte et le théorème assure la convergence. Une implémentation numérique peut tracer les écarts $|x_n-1|$, $|y_n-1|$, $|z_n-1|$; la décroissance n’a pas à être strictement monotone à chaque étape, car le retard autorise des oscillations.
+
+\subsection{Discussion du critère}
+La condition $\ell_0+\ell_1<1$ est suffisante, non nécessaire. Elle peut échouer alors même que l’équilibre est stable. L’intérêt du critère est sa transparence : les paramètres apparaissent explicitement, l’existence de la boîte est vérifiable par six inégalités, et la conclusion porte sur toute trajectoire qui démarre dans la région. Pour élargir le domaine, on peut chercher une norme pondérée, exploiter des dépendances signées, ou étudier un itéré de l’application d’état.
+
+\subsection{Questions non résolues}
+Les résultats ne déterminent pas le comportement du système pour des paramètres arbitraires. En particulier, ils ne décrivent pas les bifurcations lorsque l’équilibre perd sa stabilité, l’existence d’orbites périodiques non constantes, ni l’attraction depuis tout le cône positif. Ces questions demanderaient des méthodes supplémentaires, notamment une analyse spectrale de l’application d’état et des estimations globales adaptées.

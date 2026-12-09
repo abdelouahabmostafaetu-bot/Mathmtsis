@@ -1,1 +1,19 @@
-\chapter{Programmes et compléments de calcul}\label{app:programmes}
+\chapter{Compléments de vérification}
+
+\section{Schéma d’itération}
+Pour calculer une trajectoire du système cyclique, les six données initiales doivent être mémorisées. À chaque étape, les trois nouveaux termes sont calculés à partir de l’ancien état, puis l’état est décalé. Il faut impérativement calculer les trois nouvelles valeurs avant d’écraser une ancienne donnée.
+
+\begin{verbatim}
+entree: parametres positifs, x[-1], x[0], y[-1], y[0], z[-1], z[0]
+pour n = 0,...,N-1:
+	xn1 = (alpha + beta*y[n-1]) / (A + B*z[n])
+	yn1 = (gamma + delta*z[n-1]) / (C + D*x[n])
+	zn1 = (mu + nu*x[n-1]) / (E + F*y[n])
+	enregistrer xn1, yn1, zn1
+\end{verbatim}
+
+\section{Contrôles à effectuer dans une implémentation}
+Une implémentation fiable vérifie que les paramètres et les données initiales sont positifs, que chaque dénominateur est non nul, que les indices $n$ et $n-1$ sont correctement respectés et que les calculs restent finis dans la précision choisie. Pour tester une preuve, il est utile de comparer les premières itérations obtenues directement avec celles calculées à partir d’une transformation réciproque.
+
+\section{Dossier de soumission}
+Avant le dépôt, les auteurs doivent compléter la version arabe du résumé, les noms et fonctions des membres du jury, la date de soutenance et toute information administrative manquante. Ils doivent également faire relire les démonstrations, vérifier les notices bibliographiques et appliquer les consignes officielles de mise en page de leur département.

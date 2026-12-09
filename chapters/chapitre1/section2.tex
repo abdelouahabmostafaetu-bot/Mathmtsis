@@ -1,7 +1,27 @@
-\section{Définitions générales et stabilité}\label{sec:def-stabilite}
+\section{Outils de convergence}
 
-\subsection{Équations et systèmes aux différences}
+\subsection{Transformations de variables}
+Une transformation $v_n=\phi(u_n)$ peut révéler une structure masquée, à condition d’être inversible sur le domaine considéré. Pour une récurrence rationnelle dont le numérateur est proportionnel à $u_{n-1}$, le choix $v_n=1/u_n$ transforme souvent le quotient en une relation additive. La transformation ne résout pas nécessairement le système, mais peut rendre visibles des accroissements, des invariants ou des monotonicités.
 
-\subsection{Points d'équilibre, bornitude et persistance}
+\subsection{Boîtes invariantes}
+Un rectangle $\mathcal B=\prod_{i=1}^m[m_i,M_i]$ est positivement invariant si toute image d’un état admissible reste dans $\mathcal B$. Pour un quotient croissant en une variable et décroissant en une autre, des bornes inférieures et supérieures peuvent être obtenues en évaluant le numérateur et le dénominateur aux extrémités appropriées. La vérification doit tenir compte de chaque composante et de ses retards.
 
-\subsection{Stabilité locale et stabilité asymptotique globale}
+\subsection{Contraction avec retard}
+Considérons deux solutions d’un système du second ordre et notons $e_n$ la distance maximum entre leurs composantes au rang $n$. Si, dans une région invariante,
+\[
+ e_{n+1}\le L_0e_n+L_1e_{n-1},\qquad L_0,L_1\ge0,\quad L_0+L_1<1,
+\]
+alors les distances tendent vers zéro. En effet, si $M_n=\max(e_n,e_{n-1})$, on obtient $e_{n+1}\le(L_0+L_1)M_n$. Après au plus deux décalages, les maxima décroissent géométriquement. Une forme plus précise est obtenue en cherchant $q\in(0,1)$ tel que $q^2-L_0q-L_1\ge0$; l’équation caractéristique associée donne un taux de décroissance.
+
+\begin{lemma}[Décroissance d’une inégalité retardée]
+Soit une suite non négative vérifiant $e_{n+1}\le L_0e_n+L_1e_{n-1}$ pour $n\ge1$, avec $L_0+L_1<1$. Alors $e_n\to0$.
+\end{lemma}
+\begin{proof}
+Posons $M_n=\max(e_n,e_{n-1})$ et $q=L_0+L_1<1$. On a $e_{n+1}\le qM_n$, donc $M_{n+1}\le M_n$. De plus, $e_{n+2}\le L_0e_{n+1}+L_1e_n\le qM_n$, et ainsi $M_{n+2}\le qM_n$. Par itération, $M_{2k}\le q^kM_0$ et $M_{2k+1}\le q^kM_1$ à un décalage d’indice près. Les deux sous-suites tendent vers zéro.
+\end{proof}
+
+\subsection{Calcul numérique : rôle et limites}
+Une simulation permet de détecter une erreur d’indice, de visualiser une tendance et de tester des conjectures. Elle ne prouve pas une convergence pour toutes les données initiales. Les arrondis peuvent également masquer une croissance très lente ou une proximité temporaire avec un équilibre instable. Dans ce mémoire, les calculs servent exclusivement d’illustration après les preuves; les conclusions théoriques reposent sur des inégalités exactes.
+
+\subsection{Références de base}
+Les notions de stabilité et les méthodes d’analyse des récurrences sont développées dans les ouvrages de Elaydi \cite{elaydi2005}, Kelley et Peterson \cite{kelley2001}, et Kocić et Ladas \cite{kocic1993}. Agarwal \cite{agarwal2000} présente notamment des techniques pour les équations et inégalités aux différences. Ces références fournissent le cadre général; les estimations particulières des chapitres suivants sont établies directement.

@@ -1,6 +1,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[french]{babel}
+\usepackage[french,shorthands=off]{babel}
 \usepackage[a4paper,left=3.5cm,right=3.5cm,top=3cm,bottom=3cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[varg]{pxfonts}
@@ -11,10 +11,13 @@
 \usepackage{titlesec}
 \usepackage{pdfpages}
 \usepackage{tikz}
+\usepackage{thmtools}
 \usepackage[nottoc]{tocbibind}
 \usepackage{hyperref}
+\usepackage[french,nameinlink,noabbrev]{cleveref}
 
 \linespread{1.5}
+\setcounter{secnumdepth}{3}
 
 \definecolor{ForestGreen}{rgb}{0.15,0.416,0.18}
 \definecolor{EgyptBlue}{rgb}{0.063,0.2,0.65}
@@ -41,19 +44,50 @@
   {}
 \titlespacing*{\chapter}{0pt}{15pt}{30pt}
 
-\newtheorem{theorem}{Théorème}[section]
-\newtheorem{lemma}{Lemme}[section]
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem{corollary}{Corollaire}[section]
+\numberwithin{equation}{section}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
 
-\theoremstyle{definition}
-\newtheorem{definition}{Définition}[section]
-\newtheorem{example}{Exemple}[section]
-\newtheorem{notation}{Notation}[section]
-\newtheorem{hypothesis}{Hypothèse}[section]
+\declaretheorem[name=Théorème,numberwithin=section]{theorem}
+\declaretheorem[name=Lemme,sibling=theorem]{lemma}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Corollaire,sibling=theorem]{corollary}
+\declaretheorem[name=Définition,style=definition,sibling=theorem]{definition}
+\declaretheorem[name=Exemple,style=definition,sibling=theorem]{example}
+\declaretheorem[name=Notation,style=definition,sibling=theorem]{notation}
+\declaretheorem[name=Hypothèse,style=definition,sibling=theorem]{hypothesis}
+\declaretheorem[name=Remarque,style=remark,sibling=theorem]{remark}
 
-\theoremstyle{remark}
-\newtheorem{remark}{Remarque}[section]
+\crefname{theorem}{théorème}{théorèmes}
+\Crefname{theorem}{Théorème}{Théorèmes}
+\crefname{lemma}{lemme}{lemmes}
+\Crefname{lemma}{Lemme}{Lemmes}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{corollaire}{corollaires}
+\Crefname{corollary}{Corollaire}{Corollaires}
+\crefname{definition}{définition}{définitions}
+\Crefname{definition}{Définition}{Définitions}
+\crefname{example}{exemple}{exemples}
+\Crefname{example}{Exemple}{Exemples}
+\crefname{notation}{notation}{notations}
+\Crefname{notation}{Notation}{Notations}
+\crefname{hypothesis}{hypothèse}{hypothèses}
+\Crefname{hypothesis}{Hypothèse}{Hypothèses}
+\crefname{remark}{remarque}{remarques}
+\Crefname{remark}{Remarque}{Remarques}
+\crefname{equation}{équation}{équations}
+\Crefname{equation}{Équation}{Équations}
+\crefname{figure}{figure}{figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{table}{tableau}{tableaux}
+\Crefname{table}{Tableau}{Tableaux}
+\crefname{chapter}{chapitre}{chapitres}
+\Crefname{chapter}{Chapitre}{Chapitres}
+\crefname{section}{section}{sections}
+\Crefname{section}{Section}{Sections}
+\crefname{appendix}{annexe}{annexes}
+\Crefname{appendix}{Annexe}{Annexes}
 
 \renewcommand{\proofname}{Preuve}
 \renewcommand{\qedsymbol}{\rule{0.5em}{0.5em}}

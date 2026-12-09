@@ -8,7 +8,7 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
-\usepackage[Lenny]{fncychap}
+\usepackage{titlesec}
 \usepackage{pdfpages}
 \usepackage{tikz}
 \usepackage[nottoc]{tocbibind}
@@ -33,6 +33,13 @@
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\headheight}{15pt}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\Huge\bfseries}
+  {\fontsize{44}{44}\selectfont\color{EgyptBlue}\thechapter\hspace{14pt}\color{black!40}\rule[-8pt]{1.2pt}{42pt}\hspace{14pt}}
+  {0pt}
+  {}
+\titlespacing*{\chapter}{0pt}{15pt}{30pt}
 
 \newtheorem{theorem}{Théorème}[section]
 \newtheorem{lemma}{Lemme}[section]
